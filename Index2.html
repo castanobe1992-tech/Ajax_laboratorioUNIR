@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorio JS y Ajax UNIR</title>
+    <style>
+        :root {
+            --primary: #233f7c;
+            --primary-hover: #35519e;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #0f172a;
+            --border: #e2e8f0;
+            --success: #16a34a;
+            --overlay: rgba(15, 23, 42, 0.6);
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 2rem;
+            line-height: 1.5;
+        }
+
+        max-container {
+            max-width: 8000px;
+            margin: 0 auto;
+            display: grid;
+            gap: 2rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        h1 { margin: 0; color: var(--primary); }
+        h2 { font-size: 1.25rem; margin-top: 0; border-bottom: 2px solid var(--border); padding-bottom: 0.5rem; }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border);
+        }
+
+        .flex-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button:hover { background-color: var(--primary-hover); }
+
+        .input-group {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .response-zone {
+            margin-top: 1rem;
+            background: #f1f5f9;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            white-space: pre-wrap;
+            max-height: 200px;
+            overflow-y: auto;
+            border: 1px solid var(--border);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            background: var(--border);
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        
+        .badge.active {
+            background: var(--success);
+            color: white;
+        }
+
+        /* --- NUEVOS ESTILOS PARA EL POPUP (MODAL) --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--overlay);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+            z-index: 2000;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 450px;
+            transform: scale(0.9);
+            transition: transform 0.25s ease;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-header h2 {
+            margin: 0 0 0.5rem 0;
+            border-bottom: none;
+            color: var(--primary);
+        }
+
+        .modal-body {
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-body p {
+            font-size: 0.95rem;
+            color: #475569;
+            margin-top: 0;
+            margin-bottom: 0.75rem;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.75rem;
+        }
+
+        .btn-cancelar {
+            background-color: #e2e8f0;
+            color: #475569;
+        }
+
+        .btn-cancelar:hover {
+            background-color: #cbd5e1;
+        }
+    </style>
+</head>
+<body>
+
+    <max-container>
+        <header>
+            <h1>Tecnologías JavaScript y AJAX</h1>
+            <p>Lógica Algorítmica y Asíncronos</p>
+        </header>
+
+        <main class="grid-layout">
+            <section class="card">
+                <h2>Lógica Estructurada</h2>
+                <p>Manipulación de cadenas, el manejo de flujos y las estructuras de repetición.</p>
+                <div class="flex-buttons">
+                    <button onclick="prepararPopup('palindromo')">1. Analizador Palíndromos</button>
+                    <button onclick="prepararPopup('comparador')">2. Comparador Numérico</button>
+                    <button onclick="prepararPopup('extractor')">3. Extractor Vocales</button>
+                    <button onclick="prepararPopup('contador')">4. Contador Frecuencias</button>
+                </div>
+
+                <h3>Resultado del Ejercicio</h3>
+                <div id="zonaResultadoEstructurada" class="response-zone">Ningún ejercicio ejecutado aún.</div>
+            </section>
+
+            <section class="card">
+                <h2>Comunicación Asíncrona</h2>
+                <div class="input-group">
+                    <input type="text" id="urlInput" placeholder="URL del Servidor objetivo">
+                    <button id="btnMostrar">Enviar</button>
+                </div>
+
+                <div>
+                    <p><strong>Estado:</strong> <span id="zonaEstados" class="badge">No iniciada</span></p>
+                    <p><strong>Código HTTP:</strong> <span id="zonaCodigo">-</span></p>
+                </div>
+
+                <h3>Cabeceras HTTP</h3>
+                <div id="zonaCabeceras" class="response-zone">Ninguna petición procesada.</div>
+
+                <h3>Contenidos del Recurso</h3>
+                <div id="zonaContenidos" class="response-zone">Bandeja de entrada vacía.</div>
+            </section>
+        </main>
+    </max-container>
+
+    <div class="modal-overlay" id="popupModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="popupTitle">Título de la Operación</h2>
+            </div>
+            <div class="modal-body">
+                <p id="popupInstructions">Introduce el valor solicitado:</p>
+                <input type="text" id="popupInput" placeholder="">
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancelar" onclick="cerrarPopup()">Cancelar</button>
+                <button id="popupSubmitBtn">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const modalOverlay = document.getElementById('popupModal');
+        const popupTitle = document.getElementById('popupTitle');
+        const popupInstructions = document.getElementById('popupInstructions');
+        const popupInput = document.getElementById('popupInput');
+        const popupSubmitBtn = document.getElementById('popupSubmitBtn');
+
+        // Mapeo de la información de cada botón
+        const textosPopup = {
+            palindromo: {
+                titulo: "Analizador de Palíndromos",
+                instrucciones: "Introduce una palabra o frase para verificar si es palíndromo:",
+                placeholder: "Ej: reconocer, ana, la ruta natural"
+            },
+            comparador: {
+                titulo: "Comparador Numérico",
+                instrucciones: "Introduce números separados por comas para encontrar el mayor:",
+                placeholder: "Ej: 5, 12, 8, 43"
+            },
+            extractor: {
+                titulo: "Extractor de Vocales",
+                instrucciones: "Introduce un texto para extraer todas las vocales encontradas:",
+                placeholder: "Ej: Hola Mundo desde JavaScript"
+            },
+            contador: {
+                titulo: "Contador de Frecuencias",
+                instrucciones: "Introduce un texto para contar cuántas veces se repite cada vocal:",
+                placeholder: "Ej: Universidad Internacional de La Rioja"
+            }
+        };
+
+        function prepararPopup(tipo) {
+            const config = textosPopup[tipo];
+            if (!config) return;
+
+            popupTitle.innerText = config.titulo;
+            popupInstructions.innerText = config.instrucciones;
+            popupInput.placeholder = config.placeholder;
+            popupInput.value = ""; 
+            popupSubmitBtn.onclick = function() {
+                const valorCapturado = popupInput.value;
+                
+                if (tipo === 'palindromo') ejercicioPalindromo(valorCapturado);
+                if (tipo === 'comparador') ejercicioNumeroMayor(valorCapturado);
+                if (tipo === 'extractor') ejercicioMostrarVocales(valorCapturado);
+                if (tipo === 'contador') ejercicioContarVocales(valorCapturado);
+
+                cerrarPopup();
+            };
+            modalOverlay.classList.add('active');
+            popupInput.focus();
+        }
+
+        function cerrarPopup() {
+            modalOverlay.classList.remove('active');
+        }
+        modalOverlay.addEventListener('click', function(e) {
+            if (e.target === modalOverlay) cerrarPopup();
+        });
+    </script>
+
+    <script src="solucion.js"></script>
+</body>
+</html>
